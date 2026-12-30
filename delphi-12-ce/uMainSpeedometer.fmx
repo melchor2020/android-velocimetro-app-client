@@ -1,0 +1,83 @@
+object frmSpeedometer: TfrmSpeedometer
+  ClientHeight = 640
+  ClientWidth = 360
+  Fill.Kind = Solid
+  Fill.Color = xFF0D0D0D
+  OnClose = FormClose
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object layRoot: TLayout
+    Align = Client
+    object lblSpeedValue: TLabel
+      Position.X = 24
+      Position.Y = 60
+      Size.Width = 312
+      Size.Height = 120
+      StyledSettings = []
+      TextSettings.Font.Size = 96
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.HorzAlign = Center
+      Text = '0'
+    end
+    object lblSpeedUnit: TLabel
+      Position.X = 24
+      Position.Y = 180
+      Size.Width = 312
+      Size.Height = 32
+      StyledSettings = []
+      TextSettings.Font.Size = 20
+      TextSettings.HorzAlign = Center
+      Text = 'KM/H'
+    end
+    object lblTripDistance: TLabel
+      Position.X = 24
+      Position.Y = 245
+      Size.Width = 312
+      Size.Height = 40
+      StyledSettings = []
+      TextSettings.Font.Size = 22
+      TextSettings.HorzAlign = Center
+      Text = 'Viaje: 0.00 km'
+    end
+    object lblStats: TLabel
+      Position.X = 24
+      Position.Y = 305
+      Size.Width = 312
+      Size.Height = 90
+      StyledSettings = []
+      TextSettings.Font.Size = 15
+      TextSettings.HorzAlign = Center
+      Text = 'Total: 0.00 km | Max: 0 | Min: 0 | Prom: 0 km/h'
+    end
+    object lblTemp: TLabel
+      Position.X = 24
+      Position.Y = 420
+      Size.Width = 312
+      Size.Height = 40
+      StyledSettings = []
+      TextSettings.Font.Size = 18
+      TextSettings.HorzAlign = Center
+      Text = 'Temp: -- °C'
+    end
+    object btnRefreshWeather: TButton
+      Position.X = 60
+      Position.Y = 490
+      Size.Width = 240
+      Size.Height = 48
+      Text = 'Actualizar Temperatura'
+      OnClick = btnRefreshWeatherClick
+    end
+  end
+  object locSensor: TLocationSensor
+    Active = False
+    OnLocationChanged = locSensorLocationChanged
+    Left = 24
+    Top = 560
+  end
+  object tmrWeather: TTimer
+    Enabled = False
+    OnTimer = tmrWeatherTimer
+    Left = 104
+    Top = 560
+  end
+end
