@@ -33,3 +33,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+.env
+*.local
+*.drc
+*.rsm
+*.tvsconfig
+*.identcache
+Android/
+build/
+.gradle/
+local.properties
